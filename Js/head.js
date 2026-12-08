@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     // 5. Add to Cart Interception Logic Loop Setup
-    // REPLACE SECTION 5 IN YOUR SCRIPT WITH THIS GLOBAL CLICK CATCHER:
+    
 document.addEventListener("click", function (event) {
     // 1. Check if the clicked element has our add-to-cart class
     if (event.target && event.target.classList.contains("add-to-cart-btn")) {
@@ -171,3 +171,4 @@ document.addEventListener("click", function (event) {
     // Run initial data render sweep on bootup processing configurations
     refreshCartUIElements();
 });
+

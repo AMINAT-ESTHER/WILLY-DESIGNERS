@@ -24,9 +24,9 @@ body{
 
 .about-head p{
      color:#7c8475;
-    font-size: 14px;
+    font-size: 15px !important;
     padding-left: 50px !important;
-    line-height: 25px;
+    line-height: 1.6 !important;
 }
 
 .box3{
@@ -68,6 +68,7 @@ body{
 .story-words p{
      color:#7c8475;
      gap: 20px;
+     line-height: 1.8 !important;
 }
 
 .box4{
@@ -101,6 +102,7 @@ body{
 .vision-container p,
 .commitment-container p{
      padding-left: 20px;
+     line-height: 1.7;
 }
 
 .box5{
@@ -158,4 +160,87 @@ body{
 
 .create-btn:active {
     transform: translateY(1px);
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    /* 1. Stack the Story image and paragraphs vertically instead of squeezing side-by-side */
+    .box3, 
+    .box4, 
+    .story-section,
+    .about-story {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important; /* Stops text from spilling out of the container */
+        padding: 15px !important;
+        gap: 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 2. Make the story image full width on phones */
+    .box3 img, 
+    .box4 img, 
+    .story-words img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 10px !important;
+    }
+
+    /* 3. Stack Our Mission, Our Vision, and Our Commitment vertically */
+    .mission-vision-wrapper,
+    .values-row,
+    .about-cards,
+    .mission-container, 
+    .vision-container {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 10px 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 4. Give the "Quality. Creativity. Care. Integrity." section clear space above it */
+    .values-section,
+    [class*="values"],
+    h2 {
+        clear: both !important;
+        position: relative !important;
+        margin-top: 25px !important;
+        width: 100% !important;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .box3 *, 
+    .box4 *, 
+    .story-words, 
+    .story-words p,
+    .mission-container *, 
+    .vision-container * {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+        word-wrap: break-word !important;
+    }
+
+    .mission-container, 
+    .vision-container,
+    .box3,
+    .box4 {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
 }

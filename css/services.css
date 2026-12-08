@@ -126,3 +126,40 @@ body{
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(192, 92, 35, 0.3); 
 }
+
+@media (max-width: 768px) {
+    /* 1. Let the service card grow naturally so the button never gets cut off */
+    .service-card,
+    .services-grid > div,
+    [class*="service"] {
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-bottom: 20px !important;
+    }
+
+    /* 2. Remove the large empty gap between the image and "Screen Printing" */
+    .service-card img,
+    .services-grid img {
+        margin-bottom: 0 !important;
+        display: block !important;
+    }
+
+    .service-card > div,
+    .service-content,
+    .service-info,
+    .service-details {
+        padding-top: 15px !important;
+        margin-top: 0 !important;
+        height: auto !important;
+    }
+
+    .service-card h2,
+    .service-card h3 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+}
+
+

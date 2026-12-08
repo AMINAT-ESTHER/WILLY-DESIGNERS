@@ -20,6 +20,11 @@
         <span class="brand-text"> Willy Designers </span>
       </div>
       <nav class="main-nav">
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" type="button">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
         <ul>
           <li><a href="home.html">Home</a></li>
           <li><a href="shop.html">Shop</a></li>
@@ -211,7 +216,32 @@
   });
 </script>
 
-  <script src="Js/FAQ.js"></script>   
+<script>
+document.addEventListener("click", function (event) {
+    // 1. HAMBURGER BUTTON: Opens and closes the mobile menu
+    const hamburgerBtn = event.target.closest("#hamburger") || event.target.closest(".hamburger");
+    if (hamburgerBtn) {
+        event.preventDefault();
+        const navList = document.querySelector(".main-nav ul");
+        if (navList) {
+            hamburgerBtn.classList.toggle("open");
+            navList.classList.toggle("show-menu");
+        }
+        return;
+    }
+
+    // 2. MOBILE SERVICES LINK: Goes straight to services.html on phones
+    const servicesLink = event.target.closest('a[href="services.html"]');
+    if (servicesLink && window.innerWidth <= 850) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.location.href = "services.html";
+    }
+}, true);
+</script>
+
+  <script src="Js/FAQ.js"></script>  
+  <script src="Js/head.js"></script>  
 
   </body>
 </html>

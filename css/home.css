@@ -134,6 +134,7 @@ body{
   display: flex !important;
   gap: 15px !important;
   padding: 5px 80px 5px 80px;
+  flex-wrap: wrap;
 }
 
 .small-individual{
@@ -149,6 +150,7 @@ body{
 
 .small-individual p{
   color: #7c8475;
+  font-size: 14px;
 }
 
 .products-box{
@@ -329,7 +331,62 @@ body{
   font-size: 20px !important;
 }
 
+#myCarousel .carousel-inner .item {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important; 
+    opacity: 0;  
+    transform: none !important;
+    transition: none !important;
+    animation: continuousBackgroundSlideshow 25s linear infinite !important;
+}
 
+/* Staggers the animation delays so each item appears in sequence */
+#myCarousel .carousel-inner .item:nth-child(1) {
+    animation-delay: 0s !important;
+}
+#myCarousel .carousel-inner .item:nth-child(2) {
+    animation-delay: 5s !important;
+}
+#myCarousel .carousel-inner .item:nth-child(3) {
+    animation-delay: 10s !important;
+}
+#myCarousel .carousel-inner .item:nth-child(4) {
+    animation-delay: 15s !important;
+}
+#myCarousel .carousel-inner .item:nth-child(5) {
+    animation-delay: 20s !important;
+}
+
+/* SMOOTH CROSS-FADE TIMING SEQUENCER */
+@keyframes continuousBackgroundSlideshow {
+    0% {
+        opacity: 0;
+        z-index: 1;
+    }
+    4% {
+        opacity: 1; /* Fades smoothly into focus view */
+        z-index: 2; /* Lifts it to the front layer */
+    }
+    20% {
+        opacity: 1; /* Holds item perfectly visible on screen */
+    }
+    24% {
+        opacity: 0; /* Gracefully dissolves away for the next item */
+        z-index: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Hidden captions fix: ensures inner slide text elements stay hidden if desired */
+#myCarousel .carousel-caption {
+    display: none !important;
+}
 
 
 @keyframes slideFamilyTogether {
@@ -358,4 +415,36 @@ body{
     
     opacity: 0;
     animation: slideFamilyTogether 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards !important;
+}
+
+
+@media (max-width: 768px) {
+    /* 1. Let all homepage cards grow automatically to fit their content */
+    .product-card,
+    .service-card,
+    .featured-card,
+    [class*="card"],
+    [class*="grid"] > div {
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-bottom: 20px !important;
+    }
+
+    /* 2. Tighten the gap between the image and the heading inside homepage cards */
+    .product-card img,
+    .service-card img,
+    [class*="card"] img {
+        margin-bottom: 12px !important;
+    }
+
+    .product-card h2,
+    .product-card h3,
+    .service-card h2,
+    .service-card h3,
+    [class*="card"] h3 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
 }
